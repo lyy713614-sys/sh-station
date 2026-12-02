@@ -1,0 +1,424 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>[hidden]{display:none!important}img{max-width:100%}</style></head><body>
+<title>若钰的上海站</title>
+<style>
+/* VOICE occasion, warm and light
+   IDEA a little train ride: each day is a station, stamping it moves the train toward Shanghai
+   PICTURE dusk skyline with a train on a track whose position = stamps done
+   COLOUR peach sky ground, coral train, indigo ink, sunny yellow accent; night = deep violet
+   TYPE ZCOOL KuaiLe display + Noto Sans SC text
+   LAYOUT title + countdown, wide scene band, station line; then pay toy + weekend box side by side, stacking on phone */
+:root{color-scheme:light dark;--bg:light-dark(#fff1e6,#1a1430);--ink:light-dark(#2a2466,#f3ecff);--soft:light-dark(#6b6390,#b5abd6);--card:light-dark(#ffffff,#251d42);--line:light-dark(#f2d6c4,#3a2f60);--coral:#ff6b5a;--sun:#ffc93c;--indigo:light-dark(#3a3fbd,#8f93ff);--sky1:light-dark(#ffd3b8,#2b1f55);--sky2:light-dark(#ffeede,#1a1430);--city:light-dark(#3a3fbd,#0f0b24);--city2:light-dark(#6f73d9,#2a2150)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans SC",system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+h1,h2,.big{font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;font-weight:400;letter-spacing:-.01em;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,6vw,52px)}
+h2{font-size:clamp(24px,3.4vw,32px);margin-bottom:6px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;padding-bottom:12px}
+.sub{color:var(--soft);margin:6px 0 0}
+.count{display:flex;align-items:baseline;gap:8px;white-space:nowrap}
+.count .big{font-size:clamp(56px,10vw,88px);color:var(--coral)}
+.scene{position:relative;height:clamp(200px,30vw,300px);border-radius:24px;overflow:hidden;background:linear-gradient(var(--sky1),var(--sky2))}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+#train{transition:transform 1.1s cubic-bezier(.5,0,.2,1)}
+.prog{position:absolute;left:16px;top:14px;background:var(--card);border-radius:99px;padding:4px 14px;font-size:14px;font-weight:500}
+.line{position:relative;margin-top:28px;display:grid;gap:10px}
+.line::before{content:"";position:absolute;left:27px;top:20px;bottom:20px;width:6px;border-radius:3px;background:var(--line)}
+.st{position:relative;display:grid;grid-template-columns:60px minmax(0,1fr) auto;align-items:center;gap:12px;background:none;border:0;color:inherit;font:inherit;text-align:left;padding:8px 12px 8px 0;border-radius:16px;cursor:pointer}
+.st:hover{background:var(--card)}
+.st:focus-visible{outline:3px solid var(--indigo)}
+.dot{justify-self:center;width:26px;height:26px;border-radius:50%;background:var(--card);border:5px solid var(--indigo);z-index:1;transition:.3s}
+.st.done .dot{background:var(--coral);border-color:var(--coral)}
+.st.today .dot{box-shadow:0 0 0 6px color-mix(in srgb,var(--sun) 60%,transparent)}
+.st b{font-size:17px}
+.st .d{color:var(--soft);font-size:14px;margin-right:8px;white-space:nowrap}
+.st small{display:block;color:var(--soft);font-size:14px}
+.stamp{width:64px;height:64px;border-radius:50%;border:3px solid var(--coral);color:var(--coral);display:grid;place-items:center;font-family:"ZCOOL KuaiLe";font-size:17px;transform:rotate(-14deg) scale(0);opacity:0;transition:transform .35s cubic-bezier(.3,1.8,.5,1),opacity .2s}
+.st.done .stamp{transform:rotate(-14deg) scale(1);opacity:.9}
+.tip{color:var(--soft);font-size:14px;margin:10px 0 0}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.card{background:var(--card);border-radius:24px;padding:24px}
+.money .big{font-size:clamp(44px,7vw,64px);color:var(--indigo);white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--coral);height:44px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{background:var(--bg);border-radius:99px;padding:6px 14px;font-size:15px;white-space:nowrap}
+.chip b{color:var(--coral)}
+.btn{font:inherit;font-weight:700;border:0;border-radius:99px;padding:12px 22px;min-height:44px;background:var(--coral);color:#fff;cursor:pointer;transition:transform .15s}
+.btn:active{transform:scale(.95)}
+.btn.ghost{background:var(--bg);color:var(--ink)}
+.box{margin:16px 0;min-height:132px;border-radius:18px;background:var(--sun);color:#2a2466;padding:20px;display:grid;align-content:center;gap:4px;transition:transform .4s}
+.box.flip{transform:rotateY(90deg)}
+.box .big{font-size:26px}
+.box small{font-size:15px;opacity:.8}
+textarea{width:100%;font:16px/1.6 inherit;font-family:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:14px;min-height:110px;resize:vertical}
+.saved{color:var(--soft);font-size:14px;margin-left:10px}
+.foot{color:var(--soft);font-size:13px;text-align:center}
+.metro{overflow-x:auto;padding:8px 2px 4px;margin:10px 0}
+.track{position:relative;display:grid;grid-template-columns:repeat(8,minmax(84px,1fr));min-width:680px}
+.track::before{content:"";position:absolute;left:42px;right:42px;top:21px;height:8px;border-radius:4px;background:var(--line)}
+.stop{position:relative;font:inherit;border:0;background:none;color:var(--ink);display:grid;justify-items:center;gap:6px;padding:4px 2px;cursor:pointer}
+.stop i{width:22px;height:22px;margin-top:14px;border-radius:50%;background:var(--card);border:5px solid var(--line);z-index:1;transition:.25s}
+.stop.ok i{border-color:#2fa86a}
+.stop.co i{width:44px;height:44px;margin-top:3px;border:0;background:var(--coral);display:grid;place-items:center;font-style:normal;color:#fff;font-weight:700;font-size:13px}
+.stop.sel i{box-shadow:0 0 0 6px color-mix(in srgb,var(--sun) 70%,transparent)}
+.stop span{font-size:14px;white-space:nowrap}.stop small{font-size:12px;color:var(--soft);white-space:nowrap}
+.stop:not(.ok):not(.co){opacity:.45}
+.home{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;margin-top:8px}
+@media(max-width:760px){.home{grid-template-columns:minmax(0,1fr)}}
+.pick{background:var(--bg);border-radius:18px;padding:18px 20px}
+.pick .big{font-size:30px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 6px}
+.left .big{font-size:clamp(36px,6vw,52px);color:#2fa86a;white-space:nowrap}
+.tips{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:6px;font-size:15px}
+.tips li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--coral);margin-right:10px;vertical-align:middle}
+.fhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:14px}
+.eaten{font-family:"ZCOOL KuaiLe";font-size:20px;white-space:nowrap}.eaten b{color:var(--coral);font-size:34px;font-weight:400}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.tab{font:inherit;font-size:15px;border:2px solid var(--line);background:none;color:var(--ink);border-radius:99px;padding:6px 14px;min-height:40px;cursor:pointer}
+.tab[aria-pressed=true]{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.recs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px}
+.rec{background:var(--bg);border-radius:18px;padding:14px 16px;display:grid;gap:2px;align-content:start}
+.rec b{font-size:17px}.rec small{color:var(--soft);font-size:14px}
+.rec .p{color:var(--coral);font-weight:700;font-size:14px}
+.rec button{justify-self:start;margin-top:8px;font:inherit;font-size:14px;border:0;background:var(--card);color:var(--ink);border-radius:99px;padding:6px 12px;min-height:36px;cursor:pointer}
+.rec.ate{outline:2px dashed var(--coral)}
+.log{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;margin-top:22px}
+@media(max-width:760px){.log{grid-template-columns:minmax(0,1fr)}}
+form.add{display:grid;gap:10px;align-content:start}
+form.add input{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:10px 14px;width:100%}
+.bowls{display:flex;gap:4px;align-items:center}
+.bowl{border:0;background:none;padding:2px;cursor:pointer;width:40px;height:40px;opacity:.3}.bowl.on{opacity:1}
+.bowl svg{width:100%;height:100%}
+.mine{display:grid;gap:10px;align-content:start;max-height:440px;overflow-y:auto;padding-right:4px}
+.ent{background:var(--bg);border-radius:16px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px}
+.ent b{font-size:17px}.ent small{color:var(--soft);font-size:14px}.ent .n{grid-column:1/-1;font-size:15px}
+.ent .x{font:inherit;font-size:13px;border:0;background:none;color:var(--soft);cursor:pointer;min-height:32px}
+.ent .x.sure{color:var(--coral);font-weight:700}
+.empty{color:var(--soft);background:var(--bg);border-radius:16px;padding:22px;text-align:center}
+.fnote{color:var(--soft);font-size:13px;margin:8px 0 0}
+@media(max-width:600px){.st{grid-template-columns:52px minmax(0,1fr) auto}.line::before{left:23px}.stamp{width:52px;height:52px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){#train,.stamp,.box,.dot{transition:none}}
+</style>
+
+<section class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>若钰的上海站</h1>
+      <p class="sub">携程 · 产品运营实习 · 12 月 9 日报到</p>
+    </div>
+    <div class="count"><span class="big" id="days">7</span><span id="dlabel">天后见面</span></div>
+  </div>
+
+  <div class="scene" aria-label="小火车开往上海">
+    <svg id="sky" viewBox="0 0 800 260" preserveAspectRatio="xMidYMax slice"></svg>
+    <span class="prog" id="prog">0 / 8 站</span>
+  </div>
+
+  <div class="line" id="line"></div>
+  <p class="tip">每天点一站盖个章，小火车就往上海开一点。</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap duo">
+  <div class="card money">
+    <h2>日薪 300 能换什么</h2>
+    <p class="sub" style="margin:0 0 8px">拖动看看上了几天班</p>
+    <div class="big" id="pay">¥5,100</div>
+    <div id="paynote" class="sub" style="margin:0">17 天 · 刚好是 12 月 9 日到月底</div>
+    <input type="range" id="d" min="1" max="66" value="17" aria-label="上班天数">
+    <div class="chips" id="chips"></div>
+  </div>
+  <div class="card">
+    <h2>周末盲盒</h2>
+    <p class="sub" style="margin:0">上海的周末，不知道去哪就拆一个</p>
+    <div class="box" id="box"><span class="big">还没拆</span><small>点下面的按钮</small></div>
+    <button class="btn" id="open">拆一个</button>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap card">
+  <h2>住哪儿，通勤最舒服</h2>
+  <p class="sub" style="margin:0">公司按长宁金钟路（2 号线淞虹路附近）估算，具体以报到信息为准</p>
+  <label style="display:block;margin-top:14px;font-weight:500">单程最多能接受 <b id="minV" style="color:var(--coral)">25</b> 分钟</label>
+  <input type="range" id="min" min="10" max="40" step="5" value="25" aria-label="可接受通勤分钟">
+  <div class="metro"><div class="track" id="track"></div></div>
+  <div class="home">
+    <div class="pick" id="pick"></div>
+    <div class="pick left">
+      <div style="font-weight:500">房租 <b id="rentV">¥3,200</b> / 月</div>
+      <input type="range" id="rent" min="1500" max="6000" step="100" value="3200" aria-label="月租">
+      <div class="sub" style="margin:0">一个月实习约 ¥6,500，交完房租还剩</div>
+      <div class="big" id="leftV">¥3,300</div>
+      <div class="sub" style="margin:0" id="leftFun"></div>
+    </div>
+  </div>
+  <ul class="tips">
+    <li>第一周可以先住酒店或青旅，边上班边看房，不用急</li>
+    <li>实习只住几个月，问清能不能月付、短租，长租公寓也可以看看</li>
+    <li>没看过房、没签合同前，先别转定金</li>
+  </ul>
+  <p class="fnote">通勤是门到门大概时间，房租是合租单间的大致范围</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap card">
+  <div class="fhead">
+    <div><h2>上海吃吃吃</h2><p class="sub" style="margin:0">先给你挑了几样，吃完回来记一笔</p></div>
+    <div class="eaten">已经吃了 <b id="eatN">0</b> 顿</div>
+  </div>
+  <div class="tabs" id="tabs"></div>
+  <div class="recs" id="recs"></div>
+  <p class="fnote">价格是大概的人均，店铺以地图上为准</p>
+
+  <div class="log">
+    <form class="add" id="add" autocomplete="off">
+      <h2 style="font-size:24px">记一顿</h2>
+      <input id="fname" placeholder="吃了啥，比如：排骨年糕" maxlength="40" required>
+      <input id="fplace" placeholder="在哪儿（可不填）" maxlength="40">
+      <div class="bowls" id="bowls" role="group" aria-label="好吃程度"></div>
+      <input id="fnote" placeholder="一句话感想（可不填）" maxlength="80">
+      <div><button class="btn" type="submit">存进美食簿</button><span class="saved" id="fsaved"></span></div>
+    </form>
+    <div class="mine" id="mine"></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap card">
+  <h2>写给 12 月 9 日的自己</h2>
+  <p class="sub" style="margin:0 0 12px">一句就好，第一天早上回来看</p>
+  <textarea id="note" placeholder="比如：别紧张，你是被选中的那个。"></textarea>
+  <div style="margin-top:10px"><button class="btn ghost" id="save">存起来</button><span class="saved" id="saved"></span></div>
+</div></section>
+
+<p class="foot band" style="padding-top:0">报到时间、地点和材料以「程起新」里的报到信息为准 · 薪资按税前估算</p>
+
+<script>
+{
+const S=[
+ {d:'12/2',t:'先庆祝一下',s:'offer 到手，今晚吃顿好的'},
+ {d:'12/3',t:'看报到信息',s:'在程起新点「报到信息」，记下时间和地址'},
+ {d:'12/4',t:'订车票',s:'最好 12/8 到，留半天缓冲'},
+ {d:'12/5',t:'找个小窝',s:'按公司地址找，通勤 40 分钟以内最舒服'},
+ {d:'12/6',t:'入职填报',s:'一开放就填；身份证、银行卡、证件照备齐'},
+ {d:'12/7',t:'打包冬装',s:'上海冬天湿冷，厚外套和暖宝宝带上'},
+ {d:'12/8',t:'抵达上海',s:'放好行李，去公司门口踩个点'},
+ {d:'12/9',t:'第一天！',s:'登录报到、领员工卡，出发啦'}
+];
+const KEY='rx-stamps',NKEY='rx-note';
+let done=[];
+try{done=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
+const now=new Date(),mmdd=(now.getMonth()+1)+'/'+now.getDate();
+const target=new Date(2026,11,9),today0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const left=Math.round((target-today0)/864e5);
+const dEl=document.getElementById('days'),lEl=document.getElementById('dlabel');
+if(left>0){dEl.textContent=left}else if(left===0){dEl.textContent='今天';lEl.textContent='就是报到日'}else{dEl.textContent=-left+1;lEl.textContent='天，实习进行中'}
+
+const line=document.getElementById('line');
+function render(){
+  line.innerHTML=S.map((x,i)=>`<button class="st${done.includes(i)?' done':''}${x.d===mmdd?' today':''}" data-i="${i}" aria-pressed="${done.includes(i)}">
+    <span class="dot"></span>
+    <span><b><span class="d">${x.d}</span>${x.t}</b><small>${x.s}</small></span>
+    <span class="stamp">搞定</span></button>`).join('');
+  document.getElementById('prog').textContent=done.length+' / 8 站';
+  moveTrain();
+}
+line.addEventListener('click',e=>{
+  const b=e.target.closest('.st');if(!b)return;
+  const i=+b.dataset.i;
+  done=done.includes(i)?done.filter(v=>v!==i):[...done,i];
+  try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}
+  render();
+});
+
+/* scene */
+const sky=document.getElementById('sky');
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+let city='';
+for(let x=430;x<800;x+=22){const h=40+rnd()*80,w=16+rnd()*14;city+=`<rect x="${x}" y="${210-h}" width="${w}" height="${h}" fill="var(--city2)"/>`}
+let front='';
+for(let x=440;x<800;x+=30){const h=30+rnd()*60,w=22+rnd()*10;front+=`<rect x="${x}" y="${210-h}" width="${w}" height="${h}" rx="2" fill="var(--city)"/>`;
+  for(let wy=215-h;wy<200;wy+=12)if(rnd()>.5)front+=`<rect x="${x+5}" y="${wy}" width="4" height="5" fill="var(--sun)" opacity=".8"/>`}
+const tower=`<g fill="var(--city)">
+ <rect x="604" y="40" width="4" height="170"/><rect x="592" y="120" width="6" height="90" transform="rotate(8 595 165)"/><rect x="614" y="120" width="6" height="90" transform="rotate(-8 617 165)"/>
+ <circle cx="606" cy="135" r="18" fill="var(--coral)"/><circle cx="606" cy="78" r="11" fill="var(--coral)"/><circle cx="606" cy="52" r="4" fill="var(--coral)"/>
+ <path d="M690 210 L694 30 L712 30 L716 210 Z"/><rect x="699" y="44" width="8" height="10" fill="var(--sky1)"/>
+ <path d="M650 210 Q652 90 664 60 Q676 90 678 210 Z"/></g>`;
+let starDots='';for(let i=0;i<24;i++)starDots+=`<circle cx="${rnd()*800}" cy="${rnd()*110}" r="${rnd()*1.4+.4}" fill="#fff" class="star"/>`;
+const ties=Array.from({length:40},(_,i)=>`<rect x="${i*20}" y="226" width="8" height="8" fill="var(--soft)" opacity=".5"/>`).join('');
+sky.innerHTML=`<style>.star{opacity:0}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .star{opacity:.8}}:root[data-theme=dark] .star{opacity:.8}</style>
+ ${starDots}<circle cx="520" cy="120" r="46" fill="var(--sun)" opacity=".9"/>
+ ${city}${tower}${front}
+ <rect x="0" y="210" width="800" height="50" fill="var(--line)"/>${ties}
+ <rect x="0" y="222" width="800" height="4" fill="var(--ink)" opacity=".5"/>
+ <g transform="translate(40 0)"><text x="0" y="250" font-size="13" fill="var(--soft)" font-family="Noto Sans SC">出发</text></g>
+ <g id="train"><g transform="translate(0 176)">
+  <rect x="0" y="6" width="58" height="38" rx="8" fill="var(--coral)"/>
+  <path d="M58 6 h22 q16 0 18 20 v18 h-40 Z" fill="var(--coral)"/>
+  <rect x="8" y="14" width="12" height="12" rx="3" fill="#fff"/><rect x="26" y="14" width="12" height="12" rx="3" fill="#fff"/><rect x="62" y="14" width="18" height="12" rx="3" fill="#fff"/>
+  <rect x="0" y="32" width="98" height="4" fill="#fff" opacity=".7"/>
+  <circle cx="16" cy="46" r="6" fill="var(--ink)"/><circle cx="76" cy="46" r="6" fill="var(--ink)"/>
+  <circle cx="30" cy="22" r="0" fill="var(--sun)"/>
+ </g></g>`;
+function moveTrain(){
+  const x=20+done.length/8*(380);
+  document.getElementById('train').setAttribute('transform',`translate(${x} 0)`);
+}
+
+/* pay */
+const r=document.getElementById('d');
+const items=[['份生煎',20],['杯咖啡',25],['趟地铁',4]];
+function pay(){
+  const n=+r.value,v=n*300;
+  document.getElementById('pay').textContent='¥'+v.toLocaleString('en-US');
+  document.getElementById('paynote').textContent=n+' 天'+(n===17?' · 刚好是 12 月 9 日到月底':n>=21&&n<=22?' · 差不多一整个月':'');
+  document.getElementById('chips').innerHTML=items.map(([k,p])=>`<span class="chip">≈ <b>${Math.floor(v/p).toLocaleString('en-US')}</b> ${k}</span>`).join('');
+}
+r.addEventListener('input',pay);pay();
+
+/* weekend box */
+const W=[
+ ['武康路散步','梧桐树和老洋房，随手拍都好看'],
+ ['外滩看夜景','天黑后去，对岸的灯全亮了'],
+ ['徐汇滨江','沿江走一走，晒太阳或骑车'],
+ ['吃一顿生煎','咬之前先戳个小口，小心汤'],
+ ['上海博物馆','免费，提前在小程序预约'],
+ ['安福路逛小店','咖啡店密度很高，挑一家坐坐'],
+ ['朱家角古镇','坐 17 号线就到，像去了趟江南'],
+ ['豫园城隍庙','人多但热闹，买点小吃边走边吃'],
+ ['M50 看展','老厂房改的艺术区，大多免费'],
+ ['什么都不干','睡到自然醒，也是很好的周末']
+];
+let last=-1;const box=document.getElementById('box');
+document.getElementById('open').addEventListener('click',()=>{
+  let i;do{i=Math.floor(Math.random()*W.length)}while(i===last);last=i;
+  box.classList.add('flip');
+  setTimeout(()=>{box.innerHTML=`<span class="big"></span><small></small>`;box.children[0].textContent=W[i][0];box.children[1].textContent=W[i][1];box.classList.remove('flip')},200);
+});
+
+/* note */
+const note=document.getElementById('note');
+try{note.value=localStorage.getItem(NKEY)||''}catch(e){}
+document.getElementById('save').addEventListener('click',()=>{
+  let ok=true;try{localStorage.setItem(NKEY,note.value)}catch(e){ok=false}
+  document.getElementById('saved').textContent=ok?'存好了，9 号早上见':'这个浏览器存不了，截个图吧';
+});
+
+render();
+
+/* commute */
+const H=[
+ {n:'华漕',m:25,lo:1800,hi:2600,how:'公交 / 骑车',v:'离公司不远又便宜，生活偏安静'},
+ {n:'淞虹路',m:10,lo:2800,hi:3600,how:'走路',v:'走路就到，早上能多睡半小时',co:1},
+ {n:'北新泾',m:15,lo:2600,hi:3400,how:'2 号线 1 站',v:'超市菜场都有，过日子很方便'},
+ {n:'威宁路',m:18,lo:2800,hi:3600,how:'2 号线 2 站',v:'天山一带，下班吃饭选择多'},
+ {n:'娄山关路',m:22,lo:3200,hi:4200,how:'2 号线 3 站',v:'商场多，下班顺路逛逛'},
+ {n:'中山公园',m:25,lo:3500,hi:4500,how:'2 号线 4 站',v:'热闹的商圈，周末出门方便'},
+ {n:'江苏路',m:28,lo:3800,hi:4800,how:'2 号线 5 站',v:'老洋房多，愚园路散步很舒服'},
+ {n:'静安寺',m:32,lo:4500,hi:6000,how:'2 号线 6 站',v:'市中心，样样方便，就是贵'}
+];
+let sel=1;
+const minR=document.getElementById('min'),rentR=document.getElementById('rent');
+const fmt=v=>'¥'+v.toLocaleString('en-US');
+function renderHome(){
+  const lim=+minR.value;document.getElementById('minV').textContent=lim;
+  document.getElementById('track').innerHTML=H.map((h,i)=>`<button class="stop${h.co?' co':''}${h.m<=lim?' ok':''}${i===sel?' sel':''}" data-i="${i}"><i>${h.co?'公司':''}</i><span>${h.n}</span><small>${h.m} 分钟</small></button>`).join('');
+  const h=H[sel],ok=h.m<=lim;
+  document.getElementById('pick').innerHTML=`<div class="big">${h.n}</div>
+    <div class="facts"><span class="chip">单程约 <b>${h.m}</b> 分钟</span><span class="chip">${h.how}</span><span class="chip"><b>${fmt(h.lo)}–${h.hi.toLocaleString('en-US')}</b> / 月</span></div>
+    <div>${h.v}</div><div class="sub" style="font-size:14px">${ok?'在你能接受的通勤范围里':'比你设的时间远一点，周末住这儿倒是好玩'}</div>`;
+}
+function renderLeft(){
+  const r=+rentR.value,l=6500-r;
+  document.getElementById('rentV').textContent=fmt(r);
+  document.getElementById('leftV').textContent=fmt(l);
+  document.getElementById('leftFun').textContent=`≈ ${Math.floor(l/20)} 份生煎，或者 ${Math.floor(l/25)} 杯咖啡`;
+}
+document.getElementById('track').addEventListener('click',e=>{const b=e.target.closest('.stop');if(!b)return;sel=+b.dataset.i;
+  rentR.value=Math.round((H[sel].lo+H[sel].hi)/200)*100;renderHome();renderLeft()});
+minR.addEventListener('input',renderHome);rentR.addEventListener('input',renderLeft);
+renderHome();renderLeft();
+
+/* food */
+const R=[
+ {k:'早餐',n:'粢饭团',w:'街边早餐铺',p:8,s:'裹油条和肉松，一个顶一上午'},
+ {k:'早餐',n:'葱油拌面',w:'弄堂面馆',p:18,s:'葱油要熬到焦香，配一碗大排'},
+ {k:'小吃',n:'生煎',w:'小杨生煎等',p:20,s:'底要脆，先咬小口喝汤'},
+ {k:'小吃',n:'小笼包',w:'豫园南翔馒头店',p:40,s:'皮薄到透光，蘸点姜丝醋'},
+ {k:'小吃',n:'排骨年糕',w:'鲜得来',p:25,s:'炸排骨配软糯年糕，老上海味'},
+ {k:'小吃',n:'鲜肉月饼',w:'光明邨（淮海中路）',p:5,s:'现烤酥皮，排队也值得'},
+ {k:'本帮菜',n:'红烧肉',w:'本帮菜馆',p:80,s:'浓油赤酱，甜咸口，配一碗白饭'},
+ {k:'本帮菜',n:'腌笃鲜',w:'本帮菜馆',p:60,s:'冬天限定，咸肉鲜肉春笋一锅炖'},
+ {k:'甜品',n:'酒酿圆子',w:'沈大成（南京东路）',p:15,s:'暖乎乎的，冬天下班来一碗'},
+ {k:'甜品',n:'蝴蝶酥',w:'国际饭店西饼屋',p:60,s:'一盒能吃一周，也适合带回家'},
+ {k:'甜品',n:'糖炒栗子',w:'街口小摊',p:30,s:'冬天的味道，边走边剥'}
+];
+const KINDS=['全部','早餐','小吃','本帮菜','甜品'];
+let kind='全部',foods=[],stars=4,dbRef=null,pendingDel=null;
+const FKEY='rx-foods';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bowlSvg='<svg viewBox="0 0 40 40"><path d="M5 18h30q0 14-15 14T5 18z" fill="var(--coral)"/><rect x="12" y="32" width="16" height="3" rx="1.5" fill="var(--coral)"/><path d="M14 14q2-5 0-9M20 14q2-5 0-9M26 14q2-5 0-9" stroke="var(--soft)" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+
+document.getElementById('tabs').innerHTML=KINDS.map(k=>`<button class="tab" data-k="${k}" aria-pressed="${k===kind}">${k}</button>`).join('');
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;kind=b.dataset.k;
+  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-pressed',t.dataset.k===kind));renderRecs()});
+function renderRecs(){
+  const ate=new Set(foods.map(f=>f.name));
+  document.getElementById('recs').innerHTML=R.filter(r=>kind==='全部'||r.k===kind).map(r=>`<div class="rec${ate.has(r.n)?' ate':''}">
+    <b>${r.n}</b><small>${r.w}</small><span class="p">约 ¥${r.p}</span><small>${r.s}</small>
+    <button data-n="${r.n}" data-w="${r.w}">${ate.has(r.n)?'再吃一次':'吃过了，记一笔'}</button></div>`).join('');
+}
+document.getElementById('recs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  document.getElementById('fname').value=b.dataset.n;document.getElementById('fplace').value=b.dataset.w;
+  document.getElementById('fnote').focus();document.getElementById('add').scrollIntoView({behavior:'smooth',block:'center'})});
+
+const bowls=document.getElementById('bowls');
+function renderBowls(){bowls.innerHTML=[1,2,3,4,5].map(i=>`<button type="button" class="bowl${i<=stars?' on':''}" data-i="${i}" aria-label="${i} 碗">${bowlSvg}</button>`).join('')+`<small style="color:var(--soft);margin-left:6px">${['','一般','还行','不错','好吃','封神'][stars]}</small>`}
+bowls.addEventListener('click',e=>{const b=e.target.closest('.bowl');if(b){stars=+b.dataset.i;renderBowls()}});
+renderBowls();
+
+function renderMine(){
+  document.getElementById('eatN').textContent=foods.length;
+  const m=document.getElementById('mine');
+  m.innerHTML=foods.length?foods.map(f=>`<div class="ent"><b>${esc(f.name)}</b>
+    <button class="x${pendingDel===f.id?' sure':''}" data-id="${esc(f.id)}">${pendingDel===f.id?'确定删？':'删除'}</button>
+    <small>${'●'.repeat(f.stars||0)}${f.place?' · '+esc(f.place):''} · ${esc(f.day||'')}</small>
+    ${f.note?`<span class="n">${esc(f.note)}</span>`:''}</div>`).join('')
+   :'<div class="empty">美食簿还是空的<br>上海第一顿吃什么呢？</div>';
+  renderRecs();
+}
+document.getElementById('mine').addEventListener('click',async e=>{const b=e.target.closest('.x');if(!b)return;const id=b.dataset.id;
+  if(pendingDel!==id){pendingDel=id;renderMine();return}
+  pendingDel=null;
+  if(dbRef){try{await dbRef.doc(id).delete()}catch(err){}}
+  else{foods=foods.filter(f=>f.id!==id);saveLocal();renderMine()}
+});
+function saveLocal(){try{localStorage.setItem(FKEY,JSON.stringify(foods))}catch(e){}}
+try{foods=JSON.parse(localStorage.getItem(FKEY))||[]}catch(e){}
+renderMine();
+
+document.getElementById('add').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const name=document.getElementById('fname').value.trim();if(!name)return;
+  const d=new Date();
+  const row={name,place:document.getElementById('fplace').value.trim(),note:document.getElementById('fnote').value.trim(),stars,at:d.getTime(),day:(d.getMonth()+1)+'/'+d.getDate()};
+  const msg=document.getElementById('fsaved');
+  if(dbRef){try{await dbRef.add(row);msg.textContent='记好了'}catch(err){msg.textContent='没存上，可能需要编辑权限'}}
+  else{foods=[{id:'l'+row.at,...row},...foods];saveLocal();renderMine();msg.textContent='记好了（存在这台设备上）'}
+  e.target.reset();stars=4;renderBowls();
+});
+
+(async()=>{
+  let db=null;try{db=window.claude?.use?await window.claude.use('db'):null}catch(e){}
+  if(!db)return;
+  dbRef=db.collection('foods');
+  dbRef.orderBy('at','desc').onSnapshot(snap=>{
+    const local=foods.filter(f=>String(f.id).startsWith('l'));
+    foods=snap.docs.map(x=>({id:x.id,...x.data()}));
+    renderMine();
+    if(local.length){local.forEach(f=>{const{id,...r}=f;dbRef.add(r).catch(()=>{})});try{localStorage.removeItem(FKEY)}catch(e){}}
+  },()=>{});
+})();
+}
+</script>
+
+</body></html>
